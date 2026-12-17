@@ -126,7 +126,7 @@ Verified coverage 13 of 20 from the incumbent against 15 of 20 from Cargo's Find
 
 | Action | Credits |
 |---|---|
-| Find email tool (`"kind":"tool"`) | 1.1 to 4 per address found, roughly 0 per miss |
+| Find email tool (`"kind":"tool"`) | 1.2 to 4.2 per address found, roughly 0 per miss |
 | Verify email tool (`"kind":"tool"`) | 0.2 |
 | `waterfall.enrichCompany` | 1 |
 

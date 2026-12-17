@@ -136,7 +136,7 @@ Illustrative output, fictional records:
 
 | Action | Credits |
 |---|---|
-| Find email tool (`"kind":"tool"`) | 1.1 to 4 per address found, roughly 0 per miss |
+| Find email tool (`"kind":"tool"`) | 1.2 to 4.2 per address found, roughly 0 per miss |
 | Verify email tool (`"kind":"tool"`) | 0.2 |
 | `apolloio.enrichPerson` | 1 |
 | `apolloio.enrichOrganization` | 1 |
@@ -158,7 +158,7 @@ with it.
 - **`apolloio.enrichPerson` costs 9 rather than 1 with `revealPhoneNumber: true`.** Leave it off
   unless phones are the reason for the migration, and say so when you turn it on. Cargo's side
   of a phone comparison is the workspace's **Find phone** tool (`phone_waterfall`, `linkedinUrl`
-  in, 3 to 7 credits), and only when the user asked for phones.
+  in, 4 to 7 credits), and only when the user asked for phones.
 - **An Apollo export is a snapshot.** Rows exported months ago carry stale titles and stale
   companies, so a low hit rate on an old export is a fact about the export, not about either
   vendor. Check the export date before reading anything into the numbers.

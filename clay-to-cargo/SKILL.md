@@ -188,7 +188,7 @@ Illustrative output, fictional records:
 
 | Action | Credits |
 |---|---|
-| Find email tool (`"kind":"tool"`) | 1.1 to 4 per address found, roughly 0 per miss |
+| Find email tool (`"kind":"tool"`) | 1.2 to 4.2 per address found, roughly 0 per miss |
 | `prospeo.findEmail` | 0.5 |
 | `FullEnrich.findEmail` | 1 |
 | Verify email tool (`"kind":"tool"`) | 0.2 |

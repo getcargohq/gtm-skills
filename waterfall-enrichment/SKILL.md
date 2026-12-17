@@ -60,8 +60,8 @@ slug with no UUID to look up:
 
 | You need | Tool (default) | `templateSlug` | Inputs (camelCase) | Returns | Credits |
 |---|---|---|---|---|---|
-| Work email, from name + company domain **or** a LinkedIn URL | Find email | `email_waterfall` | `firstName` + `lastName` + `companyDomain`, or `linkedinUrl` | `email`, already verified | 1.1 to 4 per hit |
-| Phone (explicit request only) | Find phone | `phone_waterfall` | `linkedinUrl` | `phone` | 3 to 7 |
+| Work email, from name + company domain **or** a LinkedIn URL | Find email | `email_waterfall` | `firstName` + `lastName` + `companyDomain`, or `linkedinUrl` | `email`, already verified | 1.2 to 4.2 per hit |
+| Phone (explicit request only) | Find phone | `phone_waterfall` | `linkedinUrl` | `phone` | 4 to 7 |
 
 These are waterfalls Cargo maintains and keeps extending, with providers and verification added as
 they prove out, so their coverage is far above any single provider: on one customer list Find
@@ -138,8 +138,8 @@ Illustrative output, fictional records:
 
 | Action | Credits |
 |---|---|
-| Find email tool (`"kind":"tool"`) | 1.1 to 4 per address found, roughly 0 per miss |
-| Find phone tool (`"kind":"tool"`) | 3 to 7 |
+| Find email tool (`"kind":"tool"`) | 1.2 to 4.2 per address found, roughly 0 per miss |
+| Find phone tool (`"kind":"tool"`) | 4 to 7 |
 | `waterfall.verifyEmail` | 0.1 |
 | `waterfall.enrichCompany` | 1 |
 | `waterfall.enrichContact` | 2 |
