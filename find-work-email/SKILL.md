@@ -146,7 +146,7 @@ Illustrative output, fictional records:
 | Hannah | Okafor | globex.example | hannah.okafor@globex.example |
 | Wei | Zhang | initech.example | |
 
-37 of 40 resolved and verified by the Find email tool, 3 left empty rather than guessed; about 41 credits (37 × 1.1 for addresses the first provider settled, the 3 misses roughly free).
+37 of 40 resolved and verified by the Find email tool, 3 left empty rather than guessed; about 44 credits (37 × 1.2 for addresses the first provider settled, the 3 misses roughly free).
 
 ## What it costs
 
@@ -158,7 +158,7 @@ Illustrative output, fictional records:
 | `prospeo.findEmail` | 0.5 |
 | `FullEnrich.findEmail` | 1 |
 
-The tool's range is its declared price: about 1.1 when the first provider finds a valid address,
+The tool's range is its declared price: about 1.2 when the first provider finds a valid address,
 more when it has to walk further. Providers generally bill only on a hit, so a row nobody covers
 costs close to nothing; the sample's receipt is the number to quote.
 

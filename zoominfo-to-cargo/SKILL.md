@@ -118,9 +118,9 @@ Illustrative output, fictional records:
 |---|---|---|
 | Emails present | 20 / 20 | 15 / 20 |
 | Verified deliverable | 13 / 20 | 15 / 20 |
-| Credits for the sample | seat licence | 20.5 |
+| Credits for the sample | seat licence | 22 |
 
-Verified coverage 13 of 20 from the incumbent against 15 of 20 from Cargo's Find email tool, for 20.5 credits (15 × 1.1 for the addresses Find email returned, its 5 misses roughly free, + 20 × 0.2 to verify the export).
+Verified coverage 13 of 20 from the incumbent against 15 of 20 from Cargo's Find email tool, for 22 credits (15 × 1.2 for the addresses Find email returned, its 5 misses roughly free, + 20 × 0.2 to verify the export).
 
 ## What it costs
 
@@ -130,7 +130,7 @@ Verified coverage 13 of 20 from the incumbent against 15 of 20 from Cargo's Find
 | Verify email tool (`"kind":"tool"`) | 0.2 |
 | `waterfall.enrichCompany` | 1 |
 
-Twenty contact rows re-derived and the export verified is roughly 20 × (1.1 + 0.2), around 26
+Twenty contact rows re-derived and the export verified is roughly 20 × (1.2 + 0.2), around 28
 credits, inside the free balance a new account starts with.
 
 **Never run this across a full list on the first attempt.** Sample 10–20 records, report the

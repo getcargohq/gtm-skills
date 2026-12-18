@@ -128,9 +128,9 @@ Illustrative output, fictional records:
 | Source | Emails found | Verified | Credits | Credits per verified |
 |---|---|---|---|---|
 | Apollo, via Cargo | 15 / 20 | 11 | 23 | 2.09 |
-| Cargo Find email tool | 17 / 20 | 17 | 18.7 | 1.10 |
+| Cargo Find email tool | 17 / 20 | 17 | 20.4 | 1.20 |
 
-41.7 credits for the whole comparison (20 × 1 + 15 × 0.2 on Apollo, 17 × 1.1 on the Find email tool, its 3 misses roughly free): Find email returned 6 more verified addresses on these rows, and whether that justifies the switch is the user's call.
+43.4 credits for the whole comparison (20 × 1 + 15 × 0.2 on Apollo, 17 × 1.2 on the Find email tool, its 3 misses roughly free): Find email returned 6 more verified addresses on these rows, and whether that justifies the switch is the user's call.
 
 ## What it costs
 
@@ -141,8 +141,8 @@ Illustrative output, fictional records:
 | `apolloio.enrichPerson` | 1 |
 | `apolloio.enrichOrganization` | 1 |
 
-A 20-row comparison running both sides is roughly 20 × (1 + 0.2) on Apollo plus about 1.1 per
-address Find email returns, around 46 credits, which fits inside the free balance a new account
+A 20-row comparison running both sides is roughly 20 × (1 + 0.2) on Apollo plus about 1.2 per
+address Find email returns, around 48 credits, which fits inside the free balance a new account
 starts with.
 
 **Never run this across a full list on the first attempt.** Sample 10–20 records, report the

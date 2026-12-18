@@ -182,7 +182,7 @@ Illustrative output, fictional records:
 | Email Valid? | checked inside the Find email tool | 14 / 14 | 16 / 16 | 13 of 14 |
 | Company Industry | `companyEnrich.enrichByDomain` | 20 / 20 | 19 / 20 | 18 of 19 |
 
-20 sample rows, 6 of them rows Clay left empty, for about 22.6 credits end to end (16 × 1.1 for the addresses found, the 4 misses roughly free, + 20 × 0.25); whether that parity is enough to switch is the user's call.
+20 sample rows, 6 of them rows Clay left empty, for about 24.2 credits end to end (16 × 1.2 for the addresses found, the 4 misses roughly free, + 20 × 0.25); whether that parity is enough to switch is the user's call.
 
 ## What it costs
 

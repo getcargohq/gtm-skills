@@ -98,7 +98,7 @@ Illustrative output, fictional records:
 | linkedin.com/in/tomas-ferreira-example | Tomás Ferreira | Head of RevOps | Head | Fabrikam | tferreira@fabrikam.example |
 | linkedin.com/in/lena-voss-example | | | | | |
 
-51 of 60 returned a profile, and Find email resolved a verified address for 54; the misses on both calls billed roughly nothing, so about 64.5 credits (51 × 0.1 + 54 × 1.1).
+51 of 60 returned a profile, and Find email resolved a verified address for 54; the misses on both calls billed roughly nothing, so about 69.9 credits (51 × 0.1 + 54 × 1.2).
 
 ## What it costs
 
