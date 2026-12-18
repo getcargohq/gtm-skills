@@ -105,7 +105,7 @@ Illustrative output, fictional records:
 | Action | Credits |
 |---|---|
 | `aiArk.enrichPerson` | 0.1 |
-| Find email tool (`"kind":"tool"`) | 1.1 to 4 per address found, roughly 0 per miss |
+| Find email tool (`"kind":"tool"`) | 1.2 to 4.2 per address found, roughly 0 per miss |
 
 **Never run this across a full list on the first attempt.** Sample 10–20 records, report the
 observed cost and hit-rate, then get the user to approve the full run — quoting the record count

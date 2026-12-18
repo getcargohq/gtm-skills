@@ -59,7 +59,7 @@ no UUID to look up (needs `@cargo-ai/cli` 1.0.138 or later).
 
 | You hold | Tool (default) | `templateSlug` | Inputs (camelCase) | Returns | Credits |
 |---|---|---|---|---|---|
-| Name + company domain, **or** a LinkedIn URL | Find email | `email_waterfall` | `firstName` + `lastName` + `companyDomain`, or `linkedinUrl` | `email`, already verified | 1.1 to 4 per hit |
+| Name + company domain, **or** a LinkedIn URL | Find email | `email_waterfall` | `firstName` + `lastName` + `companyDomain`, or `linkedinUrl` | `email`, already verified | 1.2 to 4.2 per hit |
 | A personal email | Find work email from personal email | `work_email_from_personal` | `email` (`firstName`, `lastName` help) | `workEmail`, `linkedinUrl` | 1 to 8.25 |
 
 Find email is a waterfall Cargo maintains and keeps extending, with providers and verification
@@ -68,7 +68,7 @@ hit checked by zeroBounce), so its coverage is far above any single provider. Me
 customer list, chaining `aiArk` behind a LinkedIn enrich found work emails for 23% of contacts;
 the Find email tool reaches about 90% where `aiArk` alone reaches about 20%. It stays the default
 when you hold LinkedIn URLs; the other native option for those is **Find work email from LinkedIn
-URL** (`work_email_from_linkedin`, `linkedinUrl` in, `email` out, 0.5 to 3 credits).
+URL** (`work_email_from_linkedin`, `linkedinUrl` in, `email` out, 0.5 to 4 credits).
 
 ```bash
 # 1. Run a sample. Inputs are camelCase: firstName + lastName + companyDomain,
@@ -152,7 +152,7 @@ Illustrative output, fictional records:
 
 | Action | Credits |
 |---|---|
-| Find email tool (`"kind":"tool"`) | 1.1 to 4 per address found, roughly 0 per miss |
+| Find email tool (`"kind":"tool"`) | 1.2 to 4.2 per address found, roughly 0 per miss |
 | Find work email from personal email tool (`"kind":"tool"`) | 1 to 8.25 per address found |
 | `aiArk.enrichPerson` | 0.1 |
 | `prospeo.findEmail` | 0.5 |

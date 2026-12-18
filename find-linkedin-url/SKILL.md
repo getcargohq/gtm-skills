@@ -57,7 +57,7 @@ Two inputs, two paths. **From a name and company**, resolve a candidate with
 default, not a single provider: every workspace carries **Find LinkedIn URL from email** as a
 read-only preset in its Cargo Tools folder, addressed by its template slug
 `find_linkedin_url_from_personal_email` (no UUID to look up). It takes `email` (`firstName` and
-`lastName` help) and returns `linkedin_url`, for 1 to 3 credits a row.
+`lastName` help) and returns `linkedin_url`, for 1 to 4 credits a row.
 
 ```bash
 # From personal emails: the profile URL lands in cargo_linkedin_url
@@ -119,7 +119,7 @@ Illustrative output, fictional records:
 |---|---|
 | `linkedin.findProfileUrl` | 0.25 |
 | `linkedin.enrichProfile` | 0.25 |
-| Find LinkedIn URL from email tool (`"kind":"tool"`) | 1 to 3 |
+| Find LinkedIn URL from email tool (`"kind":"tool"`) | 1 to 4 |
 
 **Never run this across a full list on the first attempt.** Sample 10–20 records, report the
 observed cost and hit-rate, then get the user to approve the full run — quoting the record count
