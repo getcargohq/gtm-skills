@@ -11,7 +11,6 @@ import { resetRegistry, resources } from "@cargo-ai/cdk";
 resetRegistry();
 const stamp = Date.now();
 await import(`../infra/agents/tracker.ts?contract=${stamp}`);
-await import(`../infra/connectors/git.ts?contract=${stamp}`);
 
 const byId = new Map(resources().map((resource) => [resource.id, resource]));
 
@@ -21,7 +20,6 @@ const findOne = (nodes, predicate, message) => {
   return matches[0];
 };
 
-assert.ok(byId.get("connector:github"), "defineConnector(github) must exist: the harness clones through it");
 
 const agent = byId.get("agent:commitment_tracker");
 assert.ok(agent, "defineAgent(commitment_tracker) must exist");
@@ -32,10 +30,10 @@ assert.equal(
 );
 
 // The harness runs against Cargo's LLM proxy, selected by the connector's
-// integration: `claudeCode` with anything but `anthropic` deploys broken.
-const llm = byId.get("connector:anthropic");
-assert.ok(llm, "defineConnector(anthropic) must exist: the harness needs a model");
-assert.equal(llm.spec.integrationSlug, "anthropic", "claudeCode is proxied to Anthropic");
+// integration: only `claudeCode` serves the `claudeCode` harness.
+const llm = byId.get("connector:claude_code");
+assert.ok(llm, "defineConnector(claude_code) must exist: the harness needs a model");
+assert.equal(llm.spec.integrationSlug, "claudeCode", "the claudeCode harness runs on the claudeCode integration");
 assert.ok(agent.spec.connectorUuid, "the tracker must bind the LLM connector");
 assert.equal(typeof agent.spec.languageModelSlug, "string", "the tracker must name a languageModel");
 

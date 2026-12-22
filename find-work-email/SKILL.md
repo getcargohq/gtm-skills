@@ -1,7 +1,7 @@
 ---
 name: find-work-email
-description: "Find a verified work email address from a person's name and company domain, powered by Cargo. Triggers: \"find emails for these people\", \"what's the email for this contact\", \"get work emails for my list\", \"I need email addresses for these prospects\", \"email finder\", \"work email lookup\", \"corporate mailbox for this colleague\", \"how do I reach them at work\". Providers: prospeo, FullEnrich. Skip when: you already have emails and want them checked — use verify-email-list; or you hold LinkedIn URLs — use enrich-linkedin-profile, which returns a verified email for less."
-version: "1.1.4"
+description: "Find a verified work email from a name and company domain or a LinkedIn URL, powered by Cargo. Triggers: \"find emails for these people\", \"what's the email for this contact\", \"get work emails for my list\", \"I need email addresses for these prospects\", \"email finder\", \"work email lookup\", \"corporate mailbox for this colleague\", \"how do I reach them at work\", \"I have LinkedIn URLs and need emails\", \"work emails from LinkedIn URLs\", \"work email from a personal email\", \"use AI Ark to find emails\", \"cheapest way to get emails\". Providers: the workspace's native Find email tool by default; aiArk, prospeo or FullEnrich only by stated exception. Skip when: you already have emails and want them checked, use verify-email-list; or you want the whole person profile (role, seniority, history) from a LinkedIn URL, use enrich-linkedin-profile."
+version: "1.3.0"
 compatibility: Requires @cargo-ai/cli (npm). Sign in or create an account with `cargo-ai login --email` (emailed code, no browser), `--oauth`, or an API token
 homepage: https://github.com/getcargohq/gtm-skills
 metadata:
@@ -24,7 +24,7 @@ metadata:
 
 # Find Work Email
 
-Find a verified work email address from a person's name and company domain.
+Find a verified work email address from a person's name and company domain, or from their LinkedIn URL.
 
 ## Before anything else
 
@@ -52,8 +52,71 @@ Already signed in? `cargo-ai whoami` confirms it.
 
 ## Do the job
 
+**Email lookups run on Cargo's own tools by default**, not on a single provider. Every Cargo
+workspace carries them as read-only presets in its Cargo Tools folder. Address each by its template
+slug: `{"kind":"tool","templateSlug":"<slug>"}` resolves to the workspace's own copy, so there is
+no UUID to look up (needs `@cargo-ai/cli` 1.0.138 or later).
+
+| You hold | Tool (default) | `templateSlug` | Inputs (camelCase) | Returns | Credits |
+|---|---|---|---|---|---|
+| Name + company domain, **or** a LinkedIn URL | Find email | `email_waterfall` | `firstName` + `lastName` + `companyDomain`, or `linkedinUrl` | `email`, already verified | 1.2 to 4.2 per hit |
+| A personal email | Find work email from personal email | `work_email_from_personal` | `email` (`firstName`, `lastName` help) | `workEmail`, `linkedinUrl` | 1 to 8.25 |
+
+Find email is a waterfall Cargo maintains and keeps extending, with providers and verification
+added as they prove out (apolloio, FullEnrich, findyMail, peopleDataLabs and waterfall today, each
+hit checked by zeroBounce), so its coverage is far above any single provider. Measured on one
+customer list, chaining `aiArk` behind a LinkedIn enrich found work emails for 23% of contacts;
+the Find email tool reaches about 90% where `aiArk` alone reaches about 20%. It stays the default
+when you hold LinkedIn URLs; the other native option for those is **Find work email from LinkedIn
+URL** (`work_email_from_linkedin`, `linkedinUrl` in, `email` out, 0.5 to 4 credits).
+
 ```bash
-# Cheaper rung first — escalate only the misses
+# 1. Run a sample. Inputs are camelCase: firstName + lastName + companyDomain,
+#    or linkedinUrl (a linkedin.com/in/ profile URL)
+cargo-ai orchestration action execute-batch \
+  --action '{"kind":"tool","templateSlug":"email_waterfall"}' \
+  --records '[{"firstName":"John","lastName":"Smith","companyDomain":"acme.com"},{"linkedinUrl":"https://www.linkedin.com/in/johnsmith"}]' \
+  --limit 20 --wait-until-finished
+
+# 2. Read the rows: the address is in cargo_email, empty where no provider had one
+cargo-ai orchestration batch download --uuid <batch-uuid>
+
+# Holding personal emails instead: the work address lands in cargo_workEmail
+cargo-ai orchestration action execute-batch \
+  --action '{"kind":"tool","templateSlug":"work_email_from_personal"}' \
+  --records '[{"email":"john.smith@gmail.com","firstName":"John","lastName":"Smith"}]' \
+  --limit 20 --wait-until-finished
+```
+
+A work email per contact, already verified, with unresolved rows left empty rather than guessed.
+Report the hit rate and the credits the sample spent, get approval, then run the full list.
+
+### When to leave the default
+
+A single provider (`aiArk`, `FullEnrich`, `prospeo`, `hunter`, ...) runs only when one of these
+holds, and **say which one before you leave the default**:
+
+1. **The user names a provider** ("use AI Ark", "run FullEnrich"). Run that provider's action.
+2. **The user explicitly asks for the cheapest path** ("cheapest way possible", "minimise
+   credits"). Then the cost-ranked ladder below is fine, and expensive rungs can be dropped. A
+   tight budget the user did not state is not this exception: quote the tool's cost and let them
+   choose.
+3. **The tool is missing from the workspace**:
+   `cargo-ai orchestration action get-output-schema --action '{"kind":"tool","templateSlug":"email_waterfall"}'`
+   errors (free, runs nothing).
+4. **The row lacks the tool's input and cannot get it**: no name and domain, and no LinkedIn URL.
+
+The ladder runs the cheapest rung on everything and escalates only the misses. Addresses it
+returns are unverified, so check them with `verify-email-list` before anyone sends:
+
+```bash
+# Rows with a LinkedIn URL: cheapest rung, bills 0 when no email is found
+cargo-ai orchestration action execute-batch \
+  --action '{"kind":"connector","integrationSlug":"aiArk","actionSlug":"enrichPerson"}' \
+  --records '[{"linkedinUrl":"https://www.linkedin.com/in/johnsmith"}]' \
+  --wait-until-finished
+
+# Rows with name + domain, and the LinkedIn misses
 cargo-ai orchestration action execute-batch \
   --action '{"kind":"connector","integrationSlug":"prospeo","actionSlug":"findEmail"}' \
   --records '[{"firstName":"John","lastName":"Smith","companyDomain":"acme.com"}]' \
@@ -66,8 +129,6 @@ cargo-ai orchestration action execute-batch \
   --wait-until-finished
 ```
 
-A work email per contact, with unresolved rows left empty rather than guessed.
-
 Operations are asynchronous. `--wait-until-finished` blocks until done; without it you get a run
 or batch UUID to poll with `cargo-ai orchestration run get <uuid>` (2s interval) or
 `cargo-ai orchestration batch get <uuid>` (5s).
@@ -78,21 +139,28 @@ or batch UUID to poll with `cargo-ai orchestration run get <uuid>` (2s interval)
 
 Illustrative output, fictional records:
 
-| firstName | lastName | companyDomain | email | rung |
-|---|---|---|---|---|
-| Priya | Raman | northwind.example | priya.raman@northwind.example | prospeo |
-| Tomás | Ferreira | fabrikam.example | tferreira@fabrikam.example | prospeo |
-| Hannah | Okafor | globex.example | hannah.okafor@globex.example | FullEnrich |
-| Wei | Zhang | initech.example | | no match |
+| firstName | lastName | companyDomain | email |
+|---|---|---|---|
+| Priya | Raman | northwind.example | priya.raman@northwind.example |
+| Tomás | Ferreira | fabrikam.example | tferreira@fabrikam.example |
+| Hannah | Okafor | globex.example | hannah.okafor@globex.example |
+| Wei | Zhang | initech.example | |
 
-37 of 40 resolved (31 on prospeo, 6 more on FullEnrich from the 9 escalated misses), 3 left empty rather than guessed; 29 credits (40 × 0.5 + 9 × 1).
+37 of 40 resolved and verified by the Find email tool, 3 left empty rather than guessed; about 41 credits (37 × 1.1 for addresses the first provider settled, the 3 misses roughly free).
 
 ## What it costs
 
 | Action | Credits |
 |---|---|
+| Find email tool (`"kind":"tool"`) | 1.2 to 4.2 per address found, roughly 0 per miss |
+| Find work email from personal email tool (`"kind":"tool"`) | 1 to 8.25 per address found |
+| `aiArk.enrichPerson` | 0.1 |
 | `prospeo.findEmail` | 0.5 |
 | `FullEnrich.findEmail` | 1 |
+
+The tool's range is its declared price: about 1.1 when the first provider finds a valid address,
+more when it has to walk further. Providers generally bill only on a hit, so a row nobody covers
+costs close to nothing; the sample's receipt is the number to quote.
 
 **Never run this across a full list on the first attempt.** Sample 10–20 records, report the
 observed cost and hit-rate, then get the user to approve the full run — quoting the record count
@@ -101,7 +169,19 @@ with it.
 
 ## Worth knowing
 
-- Run the cheap rung across everything, then escalate only the misses — never run both on the full list.
+- The tool returns `{email}` and nothing else: no status, no catch-all flag, no provider name. With
+  `returns_catchalls` unset (the default) every address it returns passed zeroBounce as valid, so
+  it needs no second check. Set `returns_catchalls: true` and it may also return catch-all
+  addresses, unmarked; run those through `verify-email-list`.
+- A misspelled input is not refused: `linkedin_url` or `first_name` is dropped silently and the row
+  comes back empty. Use the camelCase names above.
+- Rows the tool cannot use (a domain that does not parse, a name under two letters, a LinkedIn URL
+  that is not a `/in/` profile) end before any provider is called, empty and free.
+- A profile call (`aiArk.enrichPerson`, `linkedin.enrichProfile`) is fine for the profile, but
+  **the email comes from Find email**, even when the profile call returned one, unless one of the
+  four exceptions above holds.
+- On the ladder, run the cheap rung across everything, then escalate only the misses. Never run
+  every rung on the full list.
 - `prospeo.findEmail` requires `companyDomain`; a company name alone will not resolve.
 
 ## Going further
