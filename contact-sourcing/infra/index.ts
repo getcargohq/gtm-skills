@@ -128,7 +128,7 @@ export const configuration: Configuration = {
     "No geography restriction in this example.",
   qualificationBackend: "openai_action", // PLACEHOLDER: use agent for a chosen BYOK provider.
   qualificationProvider: "openAi", // PLACEHOLDER: OpenAI key -> openAi; Claude key -> anthropic.
-  qualificationModel: "gpt-5-mini", // PLACEHOLDER: select a supported model for that provider.
+  qualificationModel: "gpt-6.1-terra", // PLACEHOLDER: select a supported model for that provider.
   personaIds: ["project_controls_owner", "planning_practitioner"],
   email: false,
   phone: false,
