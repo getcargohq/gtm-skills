@@ -212,7 +212,7 @@ parser. LinkedIn authentication identities, if needed in the consumer workspace,
 come from `listIdentityIds`; do not confuse acting identities with company IDs.
 
 `qualificationModel` remains configurable; Cargo's checked OpenAI metadata lists
-`gpt-5-mini` as supported and recommended. Keep the stable output schema and score
+`gpt-6.1-terra` as the default. Keep the stable output schema and score
 anchors when changing it. This production setting is independent of the model
 used by Conductor to author the skill. Web search is off. The OpenAI action
 sets an output-token ceiling with reasoning headroom; audit the selected agent's

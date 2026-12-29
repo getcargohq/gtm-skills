@@ -33,7 +33,7 @@ import { agentsFolder } from "../folders";
 export const icpQualifier = defineAgent("new_hire_icp_qualifier", {
   color: "blue",
   connector: anthropic,
-  languageModel: "claude-sonnet-4-5", // PLACEHOLDER — your model of choice
+  languageModel: "claude-sonnet-5-5", // PLACEHOLDER — your model of choice
   temperature: 0,
   maxSteps: 3,
   systemPrompt: [

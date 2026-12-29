@@ -271,12 +271,12 @@ const qualificationPolicies = [
   {
     qualificationBackend: "openai_action",
     qualificationProvider: "openAi",
-    qualificationModel: "gpt-5-mini",
+    qualificationModel: "gpt-6.1-terra",
   },
   {
     qualificationBackend: "agent",
     qualificationProvider: "openAi",
-    qualificationModel: "gpt-5-mini",
+    qualificationModel: "gpt-6.1-terra",
   },
   // Fixture identifier only; consumers resolve a real supported model at setup.
   {
